@@ -1,165 +1,262 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06291f">
-<meta name="description" content="Christmas Eve Dinner at Hillside Rooftop — 24 December 2026, Chanalai Hillside Resort.">
+<meta name="theme-color" content="#05271d">
+<meta name="description" content="Christmas Eve Dinner at Hillside Rooftop, Chanalai Hillside Resort, 24 December 2026. Menu in English, Russian and Chinese.">
 <title>Christmas Eve Dinner | Hillside Rooftop</title>
 <style>
-:root{--green:#06291f;--green2:#0b382b;--gold:#e7c56b;--gold2:#f7e5a7;--cream:#fff8e8;--muted:#d8d2c0}
+:root{color-scheme:dark;--green:#05271d;--green2:#0b3829;--gold:#e7c66e;--gold-soft:#f5e4a6;--cream:#fff9e9;--line:#b58c3f}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#174a36 0,#06291f 48%,#031b15 100%);color:var(--cream);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(circle at 12% 12%,#f8d979 0 1px,transparent 2px),radial-gradient(circle at 82% 20%,#f8d979 0 1px,transparent 2px),radial-gradient(circle at 35% 86%,#f8d979 0 1px,transparent 2px);background-size:140px 140px,190px 190px,230px 230px}
-.page{max-width:1200px;margin:22px auto;padding:clamp(16px,3vw,34px);border:2px solid var(--gold);outline:1px solid #b38c38;outline-offset:-9px;position:relative}
-header{text-align:center;padding:18px 10px 24px;border-bottom:1px solid #b99242}
-.snow{color:var(--gold);font-size:28px;letter-spacing:12px}
-h1{font-size:clamp(2rem,5.2vw,4.3rem);line-height:1.02;color:var(--gold2);margin:8px 0 2px;text-transform:uppercase;letter-spacing:.035em;text-shadow:0 2px 12px #000}
-h2{font-size:clamp(1.25rem,2.8vw,2rem);color:var(--gold);margin:8px 0;text-transform:uppercase}
-.date{font-family:Arial,sans-serif;font-size:clamp(1rem,2vw,1.35rem);font-weight:700;margin-top:12px}
-.topbar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0}
-.lang-label{font:600 12px Arial,sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-.lang-btn{border:1px solid #b99242;background:#0d3a2c;color:var(--cream);border-radius:999px;padding:9px 17px;font-weight:700;cursor:pointer}
-.lang-btn[aria-pressed=true]{background:var(--gold);color:#10271d;box-shadow:0 0 0 2px #f7e5a755}
+/* Decorative snowfall layer: visual only, never captures taps or clicks. */
+#snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20;display:block}
+@media print{#snow-canvas{display:none}}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#174a35 0,#082d22 42%,#031a13 100%);color:var(--cream);font-family:Arial,"Noto Sans",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(circle,#f8df8b 1px,transparent 1.8px);background-size:78px 78px;mask-image:linear-gradient(to bottom,black,transparent 70%)}
+.shell{max-width:1240px;margin:18px auto;padding:clamp(14px,2.5vw,30px);position:relative;border:2px solid var(--gold);outline:1px solid #b58c3f;outline-offset:-9px;box-shadow:0 18px 55px #0008}
+.shell:before,.shell:after{content:"❄";position:absolute;color:var(--gold);font-family:Georgia,serif;font-size:42px;opacity:.9;pointer-events:none}
+.shell:before{top:13px;left:18px}.shell:after{top:13px;right:18px}
+header{text-align:center;padding:24px 16px 20px;border-bottom:1px solid var(--line)}
+.snow{font-size:27px;color:var(--gold);letter-spacing:12px;margin-bottom:5px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,5vw,4rem);line-height:1.03;letter-spacing:.025em;text-transform:uppercase;color:var(--gold-soft);margin:4px 0 7px;text-shadow:0 2px 10px #0008}
+h2{font-size:clamp(1.05rem,2vw,1.55rem);font-weight:700;text-transform:uppercase;color:var(--gold);margin:0}
+.date{font-size:clamp(.98rem,1.7vw,1.2rem);margin-top:11px;color:#fff;font-weight:500}
+.rule{height:1px;background:var(--line);margin:18px auto 0;max-width:95%;position:relative}
+.rule:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);left:50%;top:-3px}
+.language{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;padding:16px 8px 13px}
+.language-label{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ddd4b9}
+.lang-btn{border:1px solid var(--line);background:#0b3a2b;color:var(--cream);border-radius:4px;padding:9px 16px;font-size:.9rem;font-weight:700;cursor:pointer;transition:.15s}
+.lang-btn:hover{background:#174a35}.lang-btn[aria-pressed="true"]{background:var(--gold);color:#16271d;border-color:var(--gold)}
 .lang-btn:focus-visible{outline:3px solid white;outline-offset:3px}
-.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:8px}
-.column{padding:8px clamp(12px,2vw,25px) 22px}
-.column+.column{border-left:1px solid var(--gold)}
-.section{margin:15px 0 24px;text-align:center}
-.section h3{font:800 clamp(1rem,1.65vw,1.28rem)/1.12 Arial,sans-serif;color:var(--gold);text-transform:uppercase;margin:0 0 12px}
-.item{margin:0 0 12px}
-.item strong{display:block;font:700 1rem/1.2 Arial,sans-serif;color:#fff9e9;margin-bottom:3px}
-.item p{font:400 .93rem/1.28 Arial,sans-serif;color:#f4f0e7;margin:0}
-footer{text-align:center;border-top:1px solid #b99242;margin-top:12px;padding:18px 8px 4px;color:var(--gold2);font:12px Arial,sans-serif;letter-spacing:.12em}
-@media(max-width:800px){.menu-grid{grid-template-columns:1fr}.column{padding:6px 10px 10px}.column+.column{border-left:0;border-top:1px solid var(--gold);padding-top:20px}.section{margin:18px 0 25px}.item p{font-size:1rem}.item strong{font-size:1.05rem}}
-@media print{body{background:#06291f}.page{margin:0;border:0;outline:0}.topbar{display:none}.menu-grid{grid-template-columns:repeat(3,1fr)}}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:3px 4px 0}
+.column{min-width:0;padding:7px clamp(12px,1.8vw,22px) 18px}
+.column+.column{border-left:1px solid var(--line)}
+.section{margin:10px 0 22px}
+.section-title{text-align:center;text-transform:uppercase;color:var(--gold);font-size:clamp(.96rem,1.55vw,1.2rem);line-height:1.15;font-weight:800;margin:0 0 10px}
+.item{margin:0 0 8px}
+.item-name{display:block;color:#fffdf5;font-weight:700;font-size:.96rem;line-height:1.18;margin-bottom:2px}
+.item-desc{white-space:pre-line;color:#f1f0e8;font-size:.91rem;line-height:1.27;margin:0}
+.item-desc.bullets{padding-left:12px}
+.item-desc.bullets::first-line{ }
+footer{border-top:1px solid var(--line);text-align:center;color:var(--gold-soft);font-size:.73rem;letter-spacing:.12em;padding:17px 8px 3px;margin-top:8px}
+@media(max-width:850px){
+ .shell{margin:0 auto;border-left:0;border-right:0;outline:0;padding:12px 15px}
+ .shell:before,.shell:after{font-size:28px;top:8px}
+ .menu-grid{grid-template-columns:1fr;margin:0 4px}
+ .column{padding:12px 5px 3px}
+ .column+.column{border-left:0;border-top:1px solid var(--line);padding-top:20px}
+ .section{margin:12px 0 22px}
+ .item-name{font-size:1rem}.item-desc{font-size:.96rem;line-height:1.34}
+ header{padding-top:23px}
+}
+@media(max-width:390px){.lang-btn{padding:8px 12px}.language-label{width:100%;text-align:center}}
+@media print{
+ body{background:#05271d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .shell{margin:0;max-width:none;border:2px solid var(--gold);outline:1px solid var(--line);box-shadow:none}
+ .language{display:none}
+ .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .column+.column{border-left:1px solid var(--line);border-top:0}
+}
 </style>
 </head>
 <body>
-<main class="page">
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+<main class="shell">
 <header>
 <div class="snow" aria-hidden="true">✧ ❄ ✧</div>
-<h1 id="title">Christmas Eve Dinner</h1>
+<h1 id="page-title">Christmas Eve Dinner</h1>
 <h2 id="venue">At Hillside Rooftop</h2>
 <div class="date" id="date">24th December 2026 | 18:30 – 22:30 hrs</div>
+<div class="rule"></div>
 </header>
-<nav class="topbar" aria-label="Language selection">
-<span class="lang-label" id="choose-label">Select language</span>
-<button class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-<button class="lang-btn" data-lang="ru" aria-pressed="false">РУССКИЙ</button>
-<button class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+<nav class="language" aria-label="Language selection">
+<span class="language-label" id="language-label">Select language</span>
+<button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+<button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">РУССКИЙ</button>
+<button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
 </nav>
 <div class="menu-grid" id="menu" aria-live="polite"></div>
 <footer id="footer">CHANALAI HILLSIDE RESORT · CHRISTMAS EVE 2026</footer>
 </main>
 <script>
-const menus = {
-en:{
-title:"Christmas Eve Dinner",venue:"At Hillside Rooftop",date:"24th December 2026 | 18:30 – 22:30 hrs",choose:"Select language",
-columns:[
-[
-["Cold Appetizers & Seafood on Ice",[
-["Steamed Live Andaman Seafood",""],["Assorted Sushi with traditional condiments",""],["Fresh Tasmanian Salmon & Whole Tuna Sashimi",""],["Assorted Cold Cuts",""],["Smoked Duck Breast with frisée salad and chestnuts",""],["Smoked Turkey Breast with chili, coriander, and mango chutney",""],["Parma Ham, Salami, and German Sausage with pickles",""],["Smoked Salmon with condiments, mustard dill sauce, and lime wedges",""]]],
-["Salad Bar & Deli Offerings",[
-["Live Caesar Salad Station","Romaine lettuce, garlic croutons, crispy bacon, and grated Parmesan cheese"],["Compound Salads","Avocado & Tomato Salad; Steamed Asparagus with Feta Cheese"],["Single-Item Salads","Mixed capsicum, Romaine lettuce, roasted pumpkin, baked eggplant, marinated artichokes in oil, chorizo, and chestnuts"],["Condiments & Toppings","Sun-dried tomatoes, black olives, green olives, cornichons, bacon bits, grated Parmesan cheese, and roasted onions"],["Dressings & Infused Oils","Thousand Island, French dressing, balsamic vinaigrette, chili oil, garlic oil, and fresh herb oil"]]],
-["Artisanal Bread & International Cheese",[
-["International Cheese Platter","Selection of farmhouse cheeses from France, New Zealand, and Australia"],["Accompaniments","Grissini, lavash, crispbread, crackers, assorted dried fruits, and fresh grapes"],["Imported Bread Selection","Sourdough, multigrain, rye bread, hard rolls, and sesame seed rolls"]]]
-],
-[
-["Chef’s Special Soup",[["French Onion Soup","with rich beef consommé"]]],
-["Carving & Live BBQ Stations",[
-["Live BBQ Grill","Italian sausage, Australian beef sirloin, pork loin, chicken breast, fresh fish, river prawns, and white prawns"],["Sauces","Red wine jus, black pepper sauce, Béarnaise sauce, chimichurri, Thai seafood sauce, mushroom sauce, and Café de Paris butter"],["Traditional Roast Turkey & Stuffing","Served with grilled apples, French cranberry sauce, giblet gravy, sautéed Brussels sprouts, and roasted capsicum"],["Honey-Glazed Ham Leg","Served with roasted hot peppers and grilled Phuket pineapple"],["Whole Baked Fish","Baked whole sea bass & whole Andaman red snapper crusted with kosher salt, thyme, and sage"],["Mediterranean-Style Roast NZ Beef Tenderloin","Served with port wine sauce, black pepper sauce, and mushroom sauce"]]],
-["Hot Main Dishes",[
-["Western Specialties","Butter saffron rice with seafood; Crispy Norwegian salmon with hollandaise sauce; Diced beef Provençal with pasta; Five-spice honey-glazed roast duck breast; Potato au gratin"],["Asian Selection","Spicy and sour river prawn soup (Tom Yum Goong); Stir-fried squid with yellow curry powder; Wok-fried prawns in tamarind sauce; Honey-glazed pork ribs; Yellow dal tadka with warm naan bread; Steamed Thai jasmine rice"]]]
-],
-[
-["Mini Kids’ Corner",[
-["Mini chicken burgers","with French fries"],["Mini chicken hotdogs",""],["Mini chicken sausages","with potato chips"],["Crispy chicken nuggets",""]]],
-["Desserts, Ice Cream & Fresh Fruits",[
-["Festive Sweets","Christmas Yule log cake, traditional fruit cake, strawberry Santa hat brownies, double chocolate cake, blueberry cheesecake, chocolate rum balls, fruit trifle, and Christmas cookies"],["Fresh Farm Fruits","Watermelon, Phuket pineapple, longan, ripe papaya, starfruit, passion fruit, guava, and grapes"],["Authentic Thai Coconut Ice Cream","Served with pineapple compote, sweet potato, sweet corn, and crushed peanuts"],["Chocolate Fountain","Warm chocolate dip with fresh fruit skewers, diced Phuket pineapple, diced melon, marshmallows, and fresh strawberries"]]]
-]
-]},
-ru:{
-title:"Рождественский ужин",venue:"На крыше Hillside",date:"24 декабря 2026 | 18:30–22:30",choose:"Выберите язык",
-columns:[
-[
-["Холодные закуски и морепродукты на льду",[
-["Приготовленные на пару андаманские морепродукты",""],["Ассорти суши с традиционными приправами",""],["Свежий тасманийский лосось и сашими из цельного тунца",""],["Ассорти мясных деликатесов",""],["Копчёная утиная грудка с салатом фризе и каштанами",""],["Копчёная грудка индейки с чили, кориандром и чатни из манго",""],["Пармская ветчина, салями и немецкая колбаса с маринованными огурчиками",""],["Копчёный лосось с гарнирами, горчично-укропным соусом и дольками лайма",""]]],
-["Салат-бар и деликатесы",[
-["Станция салата «Цезарь»","Салат ромэн, чесночные гренки, хрустящий бекон и тёртый пармезан"],["Составные салаты","Салат из авокадо и томатов; спаржа на пару с сыром фета"],["Салаты из отдельных ингредиентов","Сладкий перец, салат ромэн, запечённая тыква, баклажаны, маринованные артишоки в масле, чоризо и каштаны"],["Добавки и топпинги","Вяленые томаты, чёрные и зелёные оливки, корнишоны, кусочки бекона, пармезан и жареный лук"],["Заправки и ароматизированные масла","Соус «Тысяча островов», французская заправка, бальзамический винегрет, масло с чили, чесночное масло и масло со свежими травами"]]],
-["Ремесленный хлеб и международные сыры",[
-["Ассорти международных сыров","Фермерские сыры из Франции, Новой Зеландии и Австралии"],["Дополнения","Гриссини, лаваш, хрустящие хлебцы, крекеры, сухофрукты и свежий виноград"],["Импортный хлеб","Хлеб на закваске, мультизерновой и ржаной хлеб, булочки и булочки с кунжутом"]]]
-],
-[
-["Фирменный суп от шеф-повара",[["Французский луковый суп","с насыщенным говяжьим консоме"]]],
-["Станции карвинга и барбекю",[
-["Гриль-барбекю","Итальянские колбаски, австралийский говяжий стейк, свиная корейка, куриная грудка, свежая рыба, речные и белые креветки"],["Соусы","Соус на основе красного вина, перечный соус, беарнский соус, чимичурри, тайский соус для морепродуктов, грибной соус и масло Café de Paris"],["Традиционная запечённая индейка с начинкой","Подаётся с жареными яблоками, французским клюквенным соусом, подливой из потрохов, обжаренной брюссельской капустой и запечённым сладким перцем"],["Окорок в медовой глазури","Подаётся с запечённым острым перцем и ананасом с гриля с Пхукета"],["Рыба, запечённая целиком","Целый сибас и целый андаманский красный луциан, запечённые с крупной солью, тимьяном и шалфеем"],["Ростбиф из новозеландской говяжьей вырезки по-средиземноморски","Подаётся с портвейновым, перечным и грибным соусами"]]],
-["Горячие основные блюда",[
-["Блюда западной кухни","Рис с шафраном и морепродуктами; хрустящий норвежский лосось с голландским соусом; говядина по-провансальски с пастой; жареная утка в медовой глазури с пятью специями; картофельный гратен"],["Азиатская кухня","Острый кисло-пряный суп с речными креветками (Том Ям Гунг); жареные кальмары с жёлтым карри; креветки вок с тамариндовым соусом; свиные рёбрышки в медовой глазури; жёлтый дал тадка с тёплым хлебом наан; тайский жасминовый рис на пару"]]]
-],
-[
-["Детский уголок",[
-["Мини-бургеры с курицей","с картофелем фри"],["Мини-хот-доги с курицей",""],["Мини-куриные сосиски","с картофельными чипсами"],["Хрустящие куриные наггетсы",""]]],
-["Десерты, мороженое и свежие фрукты",[
-["Праздничные сладости","Рождественский рулет «Юльский полен»; традиционный фруктовый кекс; брауни с клубничной шапочкой Санты; торт с двойным шоколадом; черничный чизкейк; шоколадные шарики с ромом; фруктовый трайфл и рождественское печенье"],["Свежие фрукты","Арбуз, ананас с Пхукета, лонган, спелая папайя, карамбола, маракуйя, гуава и виноград"],["Настоящее тайское кокосовое мороженое","Подаётся с ананасовым компоте, бататом, сладкой кукурузой и дроблёным арахисом"],["Шоколадный фонтан","Тёплый шоколад с фруктовыми шпажками, кусочками ананаса с Пхукета и дыни, маршмеллоу и свежей клубникой"]]]
-]
-]},
-zh:{
-title:"平安夜晚宴",venue:"Hillside 屋顶餐厅",date:"2026年12月24日 | 18:30–22:30",choose:"选择语言",
-columns:[
-[
-["冰镇海鲜与冷前菜",[
-["安达曼海鲜蒸品",""],["什锦寿司及传统配料",""],["新鲜塔斯马尼亚三文鱼及整条金枪鱼刺身",""],["精选冷切肉类",""],["烟熏鸭胸配菊苣沙拉及栗子",""],["烟熏火鸡胸配辣椒、香菜及芒果酸辣酱",""],["帕尔马火腿、萨拉米香肠及德国香肠配酸黄瓜",""],["烟熏三文鱼配佐料、芥末莳萝酱及青柠角",""]]],
-["沙拉吧及熟食精选",[
-["凯撒沙拉现场制作台","罗马生菜、蒜香面包丁、香脆培根及帕玛森芝士碎"],["混合沙拉","牛油果番茄沙拉；菲达芝士蒸芦笋"],["单品沙拉","混合甜椒、罗马生菜、烤南瓜、烤茄子、油浸腌洋蓟、西班牙辣香肠及栗子"],["配料及佐料","风干番茄、黑橄榄、绿橄榄、酸黄瓜、培根粒、帕玛森芝士碎及烤洋葱"],["沙拉酱及风味油","千岛酱、法式沙拉酱、意大利黑醋汁、辣椒油、蒜油及新鲜香草油"]]],
-["手工面包及国际奶酪",[
-["国际奶酪拼盘","精选来自法国、新西兰及澳大利亚的农庄奶酪"],["搭配小食","意式面包棒、薄饼、脆面包片、饼干、什锦果干及新鲜葡萄"],["进口面包精选","酸面包、多谷物面包、黑麦面包、硬皮小面包及芝麻面包卷"]]]
-],
-[
-["主厨特色汤品",[["法式洋葱汤","搭配浓郁牛肉清汤"]]],
-["现场切肉及烧烤台",[
-["现场烧烤","意大利香肠、澳大利亚西冷牛排、猪里脊、鸡胸肉、新鲜鱼类、河虾及白虾"],["酱汁","红酒肉汁、黑胡椒酱、贝亚恩酱、奇米丘里酱、泰式海鲜酱、蘑菇酱及巴黎风味黄油"],["传统烤火鸡配馅料","搭配烤苹果、法式蔓越莓酱、禽杂肉汁、炒抱子甘蓝及烤甜椒"],["蜂蜜 glazed 烤火腿腿","搭配烤辣椒及普吉岛烤菠萝"],["整条烤鱼","整条烤海鲈鱼及安达曼红鲷鱼，配粗盐、百里香及鼠尾草烤制"],["地中海风味新西兰烤牛里脊","搭配波特酒汁、黑胡椒酱及蘑菇酱"]]],
-["热主菜",[
-["西式精选","海鲜藏红花黄油饭；香脆挪威三文鱼配荷兰酱；普罗旺斯风味牛肉粒配意面；五香蜂蜜烤鸭胸；焗烤土豆"],["亚洲精选","酸辣河虾汤（冬阴功）；黄咖喱粉炒鱿鱼；罗望子酱炒虾；蜂蜜烤猪肋排；黄扁豆咖喱配热印度烤饼；泰国茉莉香米饭"]]]
-],
-[
-["儿童美食角",[
-["迷你鸡肉汉堡","配薯条"],["迷你鸡肉热狗",""],["迷你鸡肉香肠","配薯片"],["香脆鸡块",""]]],
-["甜点、冰淇淋及新鲜水果",[
-["节日甜点","圣诞树干蛋糕、传统水果蛋糕、草莓圣诞老人帽布朗尼、双重巧克力蛋糕、蓝莓芝士蛋糕、朗姆酒巧克力球、水果甜品杯及圣诞曲奇"],["新鲜时令水果","西瓜、普吉菠萝、龙眼、熟木瓜、杨桃、百香果、番石榴及葡萄"],["正宗泰式椰子冰淇淋","搭配菠萝蜜饯、红薯、甜玉米及碎花生"],["巧克力喷泉","温热巧克力搭配新鲜水果串、普吉菠萝丁、蜜瓜丁、棉花糖及新鲜草莓"]]]
-]
-]}
-};
-function render(lang){
- const d=menus[lang]||menus.en;
- document.documentElement.lang=lang;
- document.getElementById('title').textContent=d.title;
- document.getElementById('venue').textContent=d.venue;
- document.getElementById('date').textContent=d.date;
- document.getElementById('choose-label').textContent=d.choose;
- const root=document.getElementById('menu'); root.innerHTML='';
- d.columns.forEach(col=>{
-   const column=document.createElement('section'); column.className='column';
-   col.forEach(section=>{
-     const sec=document.createElement('div'); sec.className='section';
-     const heading=document.createElement('h3'); heading.textContent=section[0]; sec.appendChild(heading);
-     section[1].forEach(entry=>{
-       const item=document.createElement('div'); item.className='item';
-       const name=document.createElement('strong'); name.textContent=entry[0]; item.appendChild(name);
-       if(entry[1]){const desc=document.createElement('p');desc.textContent=entry[1];item.appendChild(desc);}
-       sec.appendChild(item);
-     });
-     column.appendChild(sec);
-   });
-   root.appendChild(column);
- });
- document.querySelectorAll('.lang-btn').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.lang===lang)));
- document.getElementById('footer').textContent=lang==='ru'?'CHANALAI HILLSIDE RESORT · РОЖДЕСТВО 2026':lang==='zh'?'CHANALAI HILLSIDE RESORT · 2026年平安夜':'CHANALAI HILLSIDE RESORT · CHRISTMAS EVE 2026';
- try{localStorage.setItem('menu-language',lang)}catch(e){}
+// Gentle snowfall effect. It uses only the browser canvas API (no external library).
+(function initSnowfall(){
+  const canvas = document.getElementById("snow-canvas");
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width = 0;
+  let height = 0;
+  let flakes = [];
+  let animationId = 0;
+  let lastFrame = 0;
+  let pixelRatio = 1;
+
+  function makeFlake(randomY) {
+    return {
+      x: Math.random() * width,
+      y: randomY ? Math.random() * height : -8,
+      radius: 0.8 + Math.random() * 1.6,
+      speed: 0.35 + Math.random() * 0.85,
+      drift: (Math.random() - 0.5) * 0.36,
+      phase: Math.random() * Math.PI * 2,
+      opacity: 0.28 + Math.random() * 0.42
+    };
+  }
+
+  function drawFlakes() {
+    ctx.clearRect(0, 0, width, height);
+    for (const flake of flakes) {
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(255, 250, 232," + flake.opacity + ")";
+      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function resize() {
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    const areaBasedCount = Math.round((width * height) / 19000);
+    const maxFlakes = width < 600 ? 34 : 66;
+    const count = Math.max(18, Math.min(maxFlakes, areaBasedCount));
+    flakes = Array.from({ length: count }, () => makeFlake(true));
+    drawFlakes();
+  }
+
+  function animate(timestamp) {
+    if (document.hidden) {
+      animationId = 0;
+      return;
+    }
+    const delta = lastFrame ? Math.min((timestamp - lastFrame) / 16.67, 2) : 1;
+    lastFrame = timestamp;
+    ctx.clearRect(0, 0, width, height);
+
+    for (const flake of flakes) {
+      flake.y += flake.speed * delta;
+      flake.x += (flake.drift + Math.sin(timestamp * 0.0007 + flake.phase) * 0.18) * delta;
+      if (flake.y > height + 8) {
+        flake.y = -8;
+        flake.x = Math.random() * width;
+      }
+      if (flake.x < -8) flake.x = width + 8;
+      if (flake.x > width + 8) flake.x = -8;
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(255, 250, 232," + flake.opacity + ")";
+      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    animationId = window.requestAnimationFrame(animate);
+  }
+
+  function start() {
+    if (!reduceMotion && !document.hidden && !animationId) {
+      lastFrame = 0;
+      animationId = window.requestAnimationFrame(animate);
+    }
+  }
+
+  function stop() {
+    if (animationId) window.cancelAnimationFrame(animationId);
+    animationId = 0;
+  }
+
+  resize();
+  if (reduceMotion) {
+    // Keep a subtle static snow decoration when the visitor prefers less motion.
+    drawFlakes();
+  } else {
+    start();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else start();
+    });
+  }
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      resize();
+      if (!reduceMotion) start();
+    }, 120);
+  }, { passive: true });
+})();
+
+const MENUS = {"en":{"pageTitle":"Christmas Eve Dinner | Hillside Rooftop","title":"Christmas Eve Dinner","venue":"At Hillside Rooftop","date":"24th December 2026 | 18:30 – 22:30 hrs","languageLabel":"Select language","footer":"CHANALAI HILLSIDE RESORT · CHRISTMAS EVE 2026","columns":[[{"title":"Cold Appetizers & Seafood on Ice","items":[["Steamed Live Andaman Seafood",""],["Assorted Sushi","With traditional condiments"],["Fresh Tasmanian Salmon & Whole Tuna Sashimi",""],["Assorted Cold Cuts",""],["Smoked Duck Breast","With frisée salad and chestnuts"],["Smoked Turkey Breast","With chili, coriander, and mango chutney"],["Parma Ham, Salami & German Sausage","With pickles"],["Smoked Salmon","With condiments, mustard dill sauce, and lime wedges"]]},{"title":"Salad Bar & Deli Offerings","items":[["Live Caesar Salad Station","Romaine lettuce, garlic croutons, crispy bacon, and grated Parmesan cheese"],["Compound Salads","Avocado & tomato salad; steamed asparagus with feta cheese"],["Single-Item Salads","Mixed capsicum, romaine lettuce, roasted pumpkin, baked eggplant, marinated artichokes in oil, chorizo, and chestnuts"],["Condiments & Toppings","Sun-dried tomatoes, black olives, green olives, cornichons, bacon bits, grated Parmesan cheese, and roasted onions"],["Dressings & Infused Oils","Thousand Island dressing, French dressing, balsamic vinaigrette, chili oil, garlic oil, and fresh herb oil"]]},{"title":"Artisanal Bread & International Cheese","items":[["International Cheese Platter","Selection of farmhouse cheeses from France, New Zealand, and Australia"],["Accompaniments","Grissini, lavash, crispbread, crackers, assorted dried fruits, and fresh grapes"],["Imported Bread Selection","Sourdough, multigrain, rye bread, hard rolls, and sesame seed rolls"]]}],[{"title":"Chef's Special Soup","items":[["French Onion Soup","With rich beef consommé"]]},{"title":"Carving & Live BBQ Stations","items":[["Live BBQ Grill","Italian sausage, Australian beef sirloin, pork loin, chicken breast, fresh fish, river prawns, and white prawns"],["Sauces","Red wine jus, black pepper sauce, Béarnaise sauce, chimichurri, Thai seafood sauce, mushroom sauce, and Café de Paris butter"],["Traditional Roast Turkey & Stuffing","Served with grilled apples, French cranberry sauce, giblet gravy, sautéed Brussels sprouts, and roasted capsicum"],["Honey-Glazed Ham Leg","Served with roasted hot peppers and grilled Phuket pineapple"],["Whole Baked Fish","Baked whole sea bass and whole Andaman red snapper, crusted with kosher salt, thyme, and sage"],["Mediterranean-Style Roast NZ Beef Tenderloin","Served with port wine sauce, black pepper sauce, and mushroom sauce"]]},{"title":"Hot Main Dishes","items":[["Western Specialties","• Butter saffron rice with seafood\n• Crispy Norwegian salmon with hollandaise sauce\n• Diced beef Provençal with pasta\n• Five-spice honey-glazed roast duck breast\n• Potato au gratin"],["Asian Selection","• Spicy and sour river prawn soup (Tom Yum Goong)\n• Stir-fried squid with yellow curry powder\n• Wok-fried prawns in tamarind sauce\n• Honey-glazed pork ribs\n• Yellow dal tadka with warm naan bread\n• Steamed Thai jasmine rice"]]}],[{"title":"Mini Kids' Corner","items":[["Mini chicken burgers with French fries",""],["Mini chicken hot dogs",""],["Mini chicken sausages with potato chips",""],["Crispy chicken nuggets",""]]},{"title":"Desserts, Ice Cream & Fresh Fruits","items":[["Festive Sweets","Christmas Yule log cake, traditional fruit cake, strawberry Santa hat brownies, double chocolate cake, blueberry cheesecake, chocolate rum balls, fruit trifle, and Christmas cookies"],["Fresh Farm Fruits","Watermelon, Phuket pineapple, longan, ripe papaya, lychee, starfruit, passion fruit, guava, and grapes"],["Authentic Thai Coconut Ice Cream","Served with pineapple compote, sweet potato, sweet corn, and crushed peanuts"],["Chocolate Fountain","Warm chocolate dip with fresh fruit skewers, diced Phuket pineapple, diced melon, marshmallows, and fresh strawberries"]]}]]},"ru":{"pageTitle":"Рождественский ужин | Hillside Rooftop","title":"Рождественский ужин","venue":"На крыше Hillside","date":"24 декабря 2026 | 18:30–22:30","languageLabel":"Выберите язык","footer":"CHANALAI HILLSIDE RESORT · РОЖДЕСТВО 2026","columns":[[{"title":"Холодные закуски и морепродукты на льду","items":[["Приготовленные на пару морепродукты Андаманского моря",""],["Ассорти суши","С традиционными приправами"],["Свежий тасманийский лосось и сашими из целого тунца",""],["Ассорти мясных деликатесов",""],["Копчёная утиная грудка","С салатом фризе и каштанами"],["Копчёная грудка индейки","С чили, кориандром и чатни из манго"],["Пармская ветчина, салями и немецкая колбаса","С маринованными огурчиками"],["Копчёный лосось","С гарнирами, горчично-укропным соусом и дольками лайма"]]},{"title":"Салат-бар и деликатесы","items":[["Станция приготовления салата «Цезарь»","Салат ромэн, чесночные гренки, хрустящий бекон и тёртый пармезан"],["Составные салаты","Салат из авокадо и томатов; спаржа на пару с сыром фета"],["Салаты из отдельных ингредиентов","Сладкий перец, салат ромэн, запечённая тыква, запечённые баклажаны, маринованные артишоки в масле, чоризо и каштаны"],["Добавки и топпинги","Вяленые томаты, чёрные и зелёные оливки, корнишоны, кусочки бекона, тёртый пармезан и жареный лук"],["Заправки и ароматизированные масла","Соус «Тысяча островов», французская заправка, бальзамический винегрет, масло с чили, чесночное масло и масло со свежими травами"]]},{"title":"Ремесленный хлеб и международные сыры","items":[["Ассорти международных сыров","Отборные фермерские сыры из Франции, Новой Зеландии и Австралии"],["Дополнения","Гриссини, лаваш, хрустящие хлебцы, крекеры, сухофрукты и свежий виноград"],["Ассорти импортного хлеба","Хлеб на закваске, многозерновой и ржаной хлеб, булочки и булочки с кунжутом"]]}],[{"title":"Фирменный суп от шеф-повара","items":[["Французский луковый суп","С насыщенным говяжьим консоме"]]},{"title":"Станции карвинга и барбекю","items":[["Гриль-барбекю","Итальянские колбаски, австралийский говяжий стейк из вырезки, свиная корейка, куриная грудка, свежая рыба, речные и белые креветки"],["Соусы","Соус на основе красного вина, соус из чёрного перца, беарнский соус, чимичурри, тайский соус для морепродуктов, грибной соус и масло Café de Paris"],["Традиционная запечённая индейка с начинкой","Подаётся с жареными яблоками, французским клюквенным соусом, подливой из потрохов, обжаренной брюссельской капустой и запечённым сладким перцем"],["Окорок в медовой глазури","Подаётся с запечённым острым перцем и ананасом с гриля с Пхукета"],["Рыба, запечённая целиком","Целый сибас и целый андаманский красный луциан, запечённые с крупной солью, тимьяном и шалфеем"],["Ростбиф из новозеландской говяжьей вырезки по-средиземноморски","Подаётся с портвейновым соусом, соусом из чёрного перца и грибным соусом"]]},{"title":"Горячие основные блюда","items":[["Блюда западной кухни","• Рис с шафраном и морепродуктами\n• Хрустящий норвежский лосось с голландским соусом\n• Говядина по-провансальски, нарезанная кубиками, с пастой\n• Жареная утиная грудка в медовой глазури с пятью специями\n• Картофельный гратен"],["Азиатская кухня","• Острый кисло-пряный суп с речными креветками (Том Ям Гунг)\n• Жареные кальмары с порошком жёлтого карри\n• Креветки, обжаренные в воке с тамариндовым соусом\n• Свиные рёбрышки в медовой глазури\n• Жёлтый дал тадка с тёплым хлебом наан\n• Тайский жасминовый рис на пару"]]}],[{"title":"Детский уголок","items":[["Мини-бургеры с курицей и картофелем фри",""],["Мини-хот-доги с курицей",""],["Мини-куриные сосиски с картофельными чипсами",""],["Хрустящие куриные наггетсы",""]]},{"title":"Десерты, мороженое и свежие фрукты","items":[["Праздничные сладости","Рождественский рулет «Юльское полено», традиционный фруктовый кекс, брауни с клубничной шапочкой Санты, торт с двойным шоколадом, черничный чизкейк, шоколадные шарики с ромом, фруктовый трайфл и рождественское печенье"],["Свежие фрукты","Арбуз, ананас с Пхукета, лонган, спелая папайя, личи, карамбола, маракуйя, гуава и виноград"],["Настоящее тайское кокосовое мороженое","Подаётся с ананасовым компоте, бататом, сладкой кукурузой и дроблёным арахисом"],["Шоколадный фонтан","Тёплый шоколад с фруктовыми шпажками, кусочками ананаса с Пхукета и дыни, маршмеллоу и свежей клубникой"]]}]]},"zh":{"pageTitle":"平安夜晚宴 | Hillside 屋顶餐厅","title":"平安夜晚宴","venue":"Hillside 屋顶餐厅","date":"2026年12月24日 | 18:30–22:30","languageLabel":"选择语言","footer":"CHANALAI HILLSIDE RESORT · 2026年平安夜","columns":[[{"title":"冰镇海鲜及冷前菜","items":[["安达曼海鲜蒸品",""],["什锦寿司","搭配传统佐料"],["新鲜塔斯马尼亚三文鱼及整条金枪鱼刺身",""],["精选冷切肉类",""],["烟熏鸭胸","搭配菊苣沙拉及栗子"],["烟熏火鸡胸","搭配辣椒、香菜及芒果酸辣酱"],["帕尔马火腿、萨拉米香肠及德国香肠","搭配酸黄瓜"],["烟熏三文鱼","搭配佐料、芥末莳萝酱及青柠角"]]},{"title":"沙拉吧及熟食精选","items":[["凯撒沙拉现场制作台","罗马生菜、蒜香面包丁、香脆培根及帕玛森芝士碎"],["混合沙拉","牛油果番茄沙拉；菲达芝士蒸芦笋"],["单品沙拉","混合甜椒、罗马生菜、烤南瓜、烤茄子、油浸腌洋蓟、西班牙辣香肠及栗子"],["佐料及配料","风干番茄、黑橄榄、绿橄榄、酸黄瓜、培根粒、帕玛森芝士碎及烤洋葱"],["沙拉酱及风味油","千岛酱、法式沙拉酱、意大利黑醋汁、辣椒油、蒜油及新鲜香草油"]]},{"title":"手工面包及国际奶酪","items":[["国际奶酪拼盘","精选来自法国、新西兰及澳大利亚的农庄奶酪"],["搭配小食","意式面包棒、薄饼、脆面包片、饼干、什锦果干及新鲜葡萄"],["进口面包精选","酸面包、多谷物面包、黑麦面包、硬皮小面包及芝麻面包卷"]]}],[{"title":"主厨特色汤品","items":[["法式洋葱汤","搭配浓郁牛肉清汤"]]},{"title":"现场切肉及烧烤台","items":[["现场烧烤","意大利香肠、澳大利亚西冷牛排、猪里脊、鸡胸肉、新鲜鱼类、河虾及白虾"],["酱汁","红酒肉汁、黑胡椒酱、贝亚恩酱、奇米丘里酱、泰式海鲜酱、蘑菇酱及巴黎风味黄油"],["传统烤火鸡配馅料","搭配烤苹果、法式蔓越莓酱、禽杂肉汁、炒抱子甘蓝及烤甜椒"],["蜂蜜釉烤火腿","搭配烤辣椒及普吉岛烤菠萝"],["整条烤鱼","整条烤海鲈鱼及安达曼红鲷鱼，配粗盐、百里香及鼠尾草烤制"],["地中海风味烤新西兰牛里脊","搭配波特酒汁、黑胡椒酱及蘑菇酱"]]},{"title":"热主菜","items":[["西式精选","• 海鲜藏红花黄油饭\n• 香脆挪威三文鱼配荷兰酱\n• 普罗旺斯风味牛肉粒配意面\n• 五香蜂蜜烤鸭胸\n• 焗烤土豆"],["亚洲精选","• 酸辣河虾汤（冬阴功）\n• 黄咖喱粉炒鱿鱼\n• 罗望子酱炒虾\n• 蜂蜜烤猪肋排\n• 黄扁豆咖喱配热印度烤饼\n• 泰国茉莉香米饭"]]}],[{"title":"迷你儿童美食角","items":[["迷你鸡肉汉堡配薯条",""],["迷你鸡肉热狗",""],["迷你鸡肉香肠配薯片",""],["香脆鸡块",""]]},{"title":"甜点、冰淇淋及新鲜水果","items":[["节日甜点","圣诞树干蛋糕、传统水果蛋糕、草莓圣诞老人帽布朗尼、双重巧克力蛋糕、蓝莓芝士蛋糕、朗姆酒巧克力球、水果甜品杯及圣诞曲奇"],["新鲜时令水果","西瓜、普吉菠萝、龙眼、熟木瓜、荔枝、杨桃、百香果、番石榴及葡萄"],["正宗泰式椰子冰淇淋","搭配菠萝果酱、红薯、甜玉米及碎花生"],["巧克力喷泉","温热巧克力搭配新鲜水果串、普吉菠萝丁、蜜瓜丁、棉花糖及新鲜草莓"]]}]]}};
+function renderMenu(language){
+  const menu = MENUS[language] || MENUS.en;
+  document.documentElement.lang = language;
+  document.title = menu.pageTitle;
+  document.getElementById("page-title").textContent = menu.title;
+  document.getElementById("venue").textContent = menu.venue;
+  document.getElementById("date").textContent = menu.date;
+  document.getElementById("language-label").textContent = menu.languageLabel;
+  document.getElementById("footer").textContent = menu.footer;
+
+  const menuRoot = document.getElementById("menu");
+  menuRoot.replaceChildren();
+
+  menu.columns.forEach((sections) => {
+    const column = document.createElement("section");
+    column.className = "column";
+
+    sections.forEach((section) => {
+      const sectionElement = document.createElement("section");
+      sectionElement.className = "section";
+
+      const heading = document.createElement("h3");
+      heading.className = "section-title";
+      heading.textContent = section.title;
+      sectionElement.appendChild(heading);
+
+      section.items.forEach(([name, description]) => {
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const itemName = document.createElement("strong");
+        itemName.className = "item-name";
+        itemName.textContent = name;
+        item.appendChild(itemName);
+
+        if (description) {
+          const itemDescription = document.createElement("p");
+          itemDescription.className = "item-desc";
+          itemDescription.textContent = description;
+          if (description.startsWith("•")) itemDescription.classList.add("bullets");
+          item.appendChild(itemDescription);
+        }
+        sectionElement.appendChild(item);
+      });
+      column.appendChild(sectionElement);
+    });
+    menuRoot.appendChild(column);
+  });
+
+  document.querySelectorAll(".lang-btn").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+  });
+  try { localStorage.setItem("christmasMenuLanguage", language); } catch (error) {}
 }
-document.querySelectorAll('.lang-btn').forEach(btn=>btn.addEventListener('click',()=>render(btn.dataset.lang)));
-let initial='en';try{const saved=localStorage.getItem('menu-language');if(['en','ru','zh'].includes(saved))initial=saved}catch(e){}
-render(initial);
+
+document.querySelectorAll(".lang-btn").forEach((button) => {
+  button.addEventListener("click", () => renderMenu(button.dataset.lang));
+});
+
+let preferredLanguage = "en";
+try {
+  const storedLanguage = localStorage.getItem("christmasMenuLanguage");
+  if (["en", "ru", "zh"].includes(storedLanguage)) preferredLanguage = storedLanguage;
+} catch (error) {}
+renderMenu(preferredLanguage);
 </script>
 </body>
 </html>
